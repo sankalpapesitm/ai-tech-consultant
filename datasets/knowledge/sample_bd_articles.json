@@ -1,0 +1,177 @@
+{
+  "metadata": {
+    "dataset_type": "synthetic_offline_seed_from_public_docs_topics",
+    "source_domain": "https://support.brilliantdirectories.com",
+    "note": "Offline seed articles for local demo/test when external network crawling is disabled or offline. Live sync fetches directly from support.brilliantdirectories.com/support/sitemap.xml."
+  },
+  "articles": [
+    {
+      "id": "bd-art-001",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045101-how-to-connect-a-custom-domain-and-ssl",
+      "title": "How to Connect a Custom Domain and Enable SSL Certificate",
+      "category": "Domain & SSL",
+      "updated_at": "2026-08-15T10:00:00Z",
+      "headings": ["Overview", "DNS A Record Setup", "Enable Free SSL", "Troubleshooting Propagation"],
+      "content": "To connect a custom domain in Brilliant Directories, navigate to Settings > Domain Manager in the Admin Dashboard. Add your root domain (e.g. example.com) and www subdomain. Update your DNS registrar by pointing the @ A-record to the platform IP shown in Domain Manager and creating a CNAME record for www pointing to your primary domain. Once DNS propagates (typically 15 minutes to 24 hours), click 'Verify DNS' and toggle 'Enable Auto-SSL' to issue a Let's Encrypt SSL certificate automatically. Do not enable Cloudflare orange-cloud proxy during initial SSL verification.",
+      "images": [
+        {
+          "url": "https://support.brilliantdirectories.com/helpdesk/attachments/domain-manager-ssl-toggle.png",
+          "alt": "Domain Manager SSL Configuration",
+          "description": "Screenshot of Admin Dashboard > Settings > Domain Manager showing the Primary Domain input field, the Verify DNS button, and the Auto-SSL toggle switch set to Enabled."
+        }
+      ]
+    },
+    {
+      "id": "bd-art-002",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045102-setting-up-membership-plans-and-pricing",
+      "title": "Setting Up Membership Plans, Billing Cycles, and Feature Permissions",
+      "category": "Membership Plans",
+      "updated_at": "2026-09-02T14:30:00Z",
+      "headings": ["Create a Membership Plan", "Billing Frequencies", "Post Type Permissions", "Search Visibility"],
+      "content": "Membership Plans control member pricing, billing cycles, and feature access. Go to Finance > Membership Plans and click 'New Membership Plan'. Configure monthly, quarterly, annual, or one-time pricing, free trial days, and signup form fields. Under the 'Post Publishing' tab, toggle which post types (Articles, Coupons, Events, Classifieds, Job Listings) members in this tier can publish and set monthly post limits. Under 'Search Visibility', set the Search Priority score so paid tiers appear higher in directory search results.",
+      "images": [
+        {
+          "url": "https://support.brilliantdirectories.com/helpdesk/attachments/membership-plan-tabs.png",
+          "alt": "Membership Plan Editor Tabs",
+          "description": "Screenshot of Finance > Membership Plans editor displaying tabs for Pricing & Billing, Post Publishing, Profile Display, and Search Priority settings."
+        }
+      ]
+    },
+    {
+      "id": "bd-art-003",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045103-stripe-and-paypal-payment-gateway-setup",
+      "title": "Connecting Stripe and PayPal Payment Gateways",
+      "category": "Billing & Payments",
+      "updated_at": "2026-09-18T09:15:00Z",
+      "headings": ["Supported Gateways", "Configuring Stripe API Keys", "Webhook Setup", "Testing Sandbox Payments"],
+      "content": "Brilliant Directories natively supports Stripe, PayPal Express, Authorize.net, and Paystack. To connect Stripe, navigate to Finance > Payment Settings and select Stripe as the active gateway. Enter your Publishable Key and Secret Key from the Stripe Dashboard, then copy the Webhook Endpoint URL shown in Payment Settings into Stripe > Developers > Webhooks listening for invoice.payment_succeeded and customer.subscription.deleted events. Enable Test Mode in Payment Settings to run test transactions before going live.",
+      "images": [
+        {
+          "url": "https://support.brilliantdirectories.com/helpdesk/attachments/payment-settings-stripe.png",
+          "alt": "Payment Settings Stripe Panel",
+          "description": "Screenshot of Finance > Payment Settings showing the Payment Gateway dropdown set to Stripe, Live/Test mode toggle, Publishable Key field, and Webhook URL copy box."
+        }
+      ]
+    },
+    {
+      "id": "bd-art-004",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045104-configuring-member-leads-and-auto-matching",
+      "title": "Configuring Member Leads, Auto-Matching, and Lead Pricing",
+      "category": "Lead Management",
+      "updated_at": "2026-10-01T11:45:00Z",
+      "headings": ["How Leads Work", "Auto-Match Rules", "Lead Purchase Price", "Email Notifications"],
+      "content": "The Lead Management module captures visitor inquiries via the Get Matched form and routes them to matching directory members. Go to Leads > Manage Leads > Lead Settings to configure auto-matching by Top-Level Category, Sub-Category, and Geographic Radius (miles or kilometers). Admins can set a per-lead purchase price by membership tier or include free leads as a tier benefit. When auto-match is active, matched members receive an email preview without contact details until they accept or purchase the lead.",
+      "images": [
+        {
+          "url": "https://support.brilliantdirectories.com/helpdesk/attachments/lead-auto-match-settings.png",
+          "alt": "Lead Auto-Match Settings",
+          "description": "Screenshot of Leads > Lead Settings showing toggles for Auto-Match by Category, Geographic Radius slider, Max Members per Lead input, and Lead Price override fields."
+        }
+      ]
+    },
+    {
+      "id": "bd-art-005",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045105-importing-members-via-csv-file",
+      "title": "How to Import Members in Bulk via CSV File",
+      "category": "Member Management",
+      "updated_at": "2026-07-22T16:20:00Z",
+      "headings": ["Prepare Your CSV", "Required Columns", "Column Mapping", "Geocoding Addresses"],
+      "content": "To import existing business listings or members in bulk, open Members > Import Members in the Admin Dashboard. Download the sample CSV template. Required columns include email, subscription_id, first_name or company, and status. Optional columns include phone_number, address1, city, state_code, zip_code, country_code, and category_ids. Upload the UTF-8 CSV file, map columns in the preview step, and enable 'Auto-Geocode Addresses' so imported listings appear accurately on location search maps. Large imports over 5,000 rows should be split into batches of 2,500 rows.",
+      "images": [
+        {
+          "url": "https://support.brilliantdirectories.com/helpdesk/attachments/csv-import-mapper.png",
+          "alt": "CSV Member Import Column Mapper",
+          "description": "Screenshot of Members > Import Members showing the file upload dropzone, CSV Column Mapping dropdown table, and the Auto-Geocode Addresses checkbox."
+        }
+      ]
+    },
+    {
+      "id": "bd-art-006",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045106-customizing-search-results-and-sidebar-filters",
+      "title": "Customizing Member Search Results, Map View, and Sidebar Filters",
+      "category": "Search & Filtering",
+      "updated_at": "2026-10-12T08:40:00Z",
+      "headings": ["Search Results Design", "Location & Radius Search", "Custom Sidebar Widgets", "Map Pin Clustering"],
+      "content": "Navigate to Settings > Design Settings > Search Results to customize how member listings display in grid, list, or Google Maps split-view layouts. Under Toolbox > Sidebar Manager, edit the 'Member Search Results' sidebar to drag-and-drop widgets such as Top Category Filter, Sub-Category Filter, Keyword Search, and Radius Distance Selector. To enable Google Maps clustering and address autocomplete, add a valid Google Maps JavaScript & Geocoding API key under Settings > General Settings > Integrations.",
+      "images": [
+        {
+          "url": "https://support.brilliantdirectories.com/helpdesk/attachments/search-results-sidebar.png",
+          "alt": "Sidebar Manager Search Widgets",
+          "description": "Screenshot of Toolbox > Sidebar Manager showing draggable search filter widgets including Category Dropdown, Location Input, and Grid/List/Map View Switcher."
+        }
+      ]
+    },
+    {
+      "id": "bd-art-007",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045107-rest-api-and-webhooks-integration-guide",
+      "title": "Using the Brilliant Directories REST API and Outgoing Webhooks",
+      "category": "Developers & API",
+      "updated_at": "2026-11-03T13:10:00Z",
+      "headings": ["Generating an API Key", "Authentication Header", "Available Endpoints", "Outgoing Webhooks"],
+      "content": "The Brilliant Directories REST API enables external CRM, ERP, and Zapier integrations. Generate an API key under Developer Hub > API Keys. Pass the key in the X-Api-Key HTTP header on requests to /api/v2/user/create, /api/v2/user/update, /api/v2/user/search, and /api/v2/data_posts/create. Rate limit is 60 requests per minute per key. For event-driven automation, configure Outgoing Webhooks under Developer Hub > Webhooks for events such as member_signup, member_upgraded, lead_submitted, and invoice_paid.",
+      "images": [
+        {
+          "url": "https://support.brilliantdirectories.com/helpdesk/attachments/developer-hub-webhooks.png",
+          "alt": "Developer Hub Webhooks Configuration",
+          "description": "Screenshot of Developer Hub > Webhooks showing Event Trigger selector (member_signup, lead_submitted), Target URL input, Signing Secret field, and Test Webhook button."
+        }
+      ]
+    },
+    {
+      "id": "bd-art-008",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045108-seo-templates-meta-tags-and-sitemaps",
+      "title": "Configuring Dynamic SEO Templates, Meta Tags, and XML Sitemaps",
+      "category": "SEO & Marketing",
+      "updated_at": "2026-08-29T17:05:00Z",
+      "headings": ["Dynamic SEO Variables", "Category & Location Pages", "XML Sitemap Generation", "Schema Markup"],
+      "content": "Under My Content > SEO Templates, admins can define dynamic meta titles, descriptions, and H1 tags using variables like %%profession%%, %%city%%, %%state%%, and %%company%%. When a visitor searches for 'Plumbers in Austin, TX', Brilliant Directories automatically renders SEO-friendly URLs and Open Graph tags. XML Sitemaps are automatically generated at /sitemap.xml and updated daily; submit this URL to Google Search Console. LocalBusiness JSON-LD schema markup can be enabled under Settings > Advanced Settings > Enable Structured Data.",
+      "images": []
+    },
+    {
+      "id": "bd-art-009",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045109-member-reviews-and-moderation-workflow",
+      "title": "Enabling Member Reviews, Star Ratings, and Admin Moderation",
+      "category": "Member Management",
+      "updated_at": "2026-09-25T12:00:00Z",
+      "headings": ["Activating Reviews", "Moderation Settings", "Review Reply Permissions", "Rating Criteria"],
+      "content": "Member reviews allow visitors to rate listings on a 1-to-5 star scale across customizable criteria (Overall, Quality, Responsiveness, Value). Enable reviews per Membership Plan under Finance > Membership Plans > Profile Display > Accept Member Reviews. To require admin approval before reviews appear publicly, go to Interactions > Member Reviews > Settings and enable 'Moderate New Reviews'. Verified member owners can respond to published reviews directly from their Member Dashboard.",
+      "images": []
+    },
+    {
+      "id": "bd-art-010",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045110-custom-member-profile-fields-and-forms",
+      "title": "Creating Custom Member Profile Fields with Form Manager",
+      "category": "Customization",
+      "updated_at": "2026-10-20T15:50:00Z",
+      "headings": ["Cloning Default Forms", "Adding Custom Fields", "Displaying Fields on Profiles", "Making Fields Searchable"],
+      "content": "To collect industry-specific data on signup or profile edit forms, go to Toolbox > Form Manager. Never overwrite system defaults directly—click 'Customize' on Member Listing Details or Member Signup forms to clone a safe editable copy. Drag in field types (Text, Dropdown, Multi-Select Checkbox, File Upload, Date Picker), assign a clean database variable name (lowercase alphanumeric with underscores), and toggle 'Show on Public Profile' or 'Include in Search Filter' as needed.",
+      "images": [
+        {
+          "url": "https://support.brilliantdirectories.com/helpdesk/attachments/form-manager-editor.png",
+          "alt": "Form Manager Field Editor",
+          "description": "Screenshot of Toolbox > Form Manager displaying field rows with Field Label, Database Variable Name, Field Type dropdown, and Required/Display toggles."
+        }
+      ]
+    },
+    {
+      "id": "bd-art-011",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045111-email-templates-and-smtp-deliverability",
+      "title": "Customizing Automated Email Templates and Configuring SMTP",
+      "category": "Email & Notifications",
+      "updated_at": "2026-09-10T10:25:00Z",
+      "headings": ["Editing System Emails", "SPF and DKIM Records", "Custom SMTP Relay", "Testing Delivery"],
+      "content": "Automated welcome, password reset, invoice receipt, and lead notification emails are managed under Emails > Email Templates. Clone a default template before editing HTML or dynamic variables. To maximize inbox deliverability and avoid spam folders, configure SPF and DKIM TXT records at your DNS provider or connect an external SMTP relay (SendGrid, Amazon SES, Postmark, or Mailgun) under Settings > General Settings > Email Settings.",
+      "images": []
+    },
+    {
+      "id": "bd-art-012",
+      "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045112-multi-member-manager-and-sub-accounts",
+      "title": "Managing Multi-Member Sub-Accounts for Franchises and Agencies",
+      "category": "Membership Plans",
+      "updated_at": "2026-11-12T11:00:00Z",
+      "headings": ["Parent-Child Account Hierarchy", "Sub-Account Limits", "Consolidated Billing", "Permissions"],
+      "content": "The Multi-Member Manager add-on allows a primary Parent Account (such as a franchise headquarters or corporate agency) to create and manage multiple Child Sub-Accounts under one consolidated subscription. Enable 'Allow Sub-Accounts' inside the Parent Membership Plan under Finance > Membership Plans and specify the maximum number of child listings permitted. Parent accounts can switch between child dashboards, edit child listings, and view aggregated analytics.",
+      "images": []
+    }
+  ]
+}

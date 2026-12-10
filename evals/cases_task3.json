@@ -1,0 +1,25 @@
+{
+  "metadata": { "task": "Task 3: Meeting Intelligence", "dataset_type": "synthetic_eval_cases" },
+  "cases": [
+    { "id": "MTG-01", "meeting": "meeting_1_initial_directory_portal.txt", "check": "req_present", "needle": "Membership Plans" },
+    { "id": "MTG-02", "meeting": "meeting_1_initial_directory_portal.txt", "check": "req_present", "needle": "Sub-Accounts" },
+    { "id": "MTG-03", "meeting": "meeting_1_initial_directory_portal.txt", "check": "req_present", "needle": "CSV" },
+    { "id": "MTG-04", "meeting": "meeting_1_initial_directory_portal.txt", "check": "req_present", "needle": "HubSpot" },
+    { "id": "MTG-05", "meeting": "meeting_1_initial_directory_portal.txt", "check": "req_present", "needle": "License Verification" },
+    { "id": "MTG-06", "meeting": "meeting_1_initial_directory_portal.txt", "check": "native_feature_used", "needle": "Domain" },
+    { "id": "MTG-07", "meeting": "meeting_1_initial_directory_portal.txt", "check": "estimate_range_valid", "needle": "" },
+    { "id": "MTG-08", "meeting": "meeting_1_initial_directory_portal.txt", "check": "deliverables_complete", "needle": "" },
+    { "id": "MTG-09", "meeting": "meeting_1_followup_scope_change.txt", "check": "followup_added", "needle": "Rebate Calculator" },
+    { "id": "MTG-10", "meeting": "meeting_1_followup_scope_change.txt", "check": "followup_added", "needle": "Twilio" },
+    { "id": "MTG-11", "meeting": "meeting_1_followup_scope_change.txt", "check": "followup_removed", "needle": "License Verification" },
+    { "id": "MTG-12", "meeting": "meeting_1_followup_scope_change.txt", "check": "scope_creep_flag", "needle": "" },
+    { "id": "MTG-13", "meeting": "meeting_2_membership_crm_migration.txt", "check": "req_present", "needle": "MarinaOS" },
+    { "id": "MTG-14", "meeting": "meeting_2_membership_crm_migration.txt", "check": "req_present", "needle": "VAT" },
+    { "id": "MTG-15", "meeting": "meeting_2_membership_crm_migration.txt", "check": "req_present", "needle": "Reviews" },
+    { "id": "MTG-16", "meeting": "meeting_2_membership_crm_migration.txt", "check": "req_present", "needle": "SEO" },
+    { "id": "MTG-17", "meeting": "meeting_3_enterprise_marketplace_integrations.md", "check": "req_present", "needle": "SAML" },
+    { "id": "MTG-18", "meeting": "meeting_3_enterprise_marketplace_integrations.md", "check": "req_present", "needle": "Checkr" },
+    { "id": "MTG-19", "meeting": "meeting_3_enterprise_marketplace_integrations.md", "check": "req_present", "needle": "FERPA" },
+    { "id": "MTG-20", "meeting": "meeting_3_enterprise_marketplace_integrations.md", "check": "human_review_flag", "needle": "" }
+  ]
+}

@@ -1,0 +1,20 @@
+[SYNTHETIC TRANSCRIPT — MEETING 1 FOLLOW-UP: SCOPE CHANGE]
+Project: GreenHomes Sustainable Contractor Directory Portal
+Client: GreenHomes Alliance (Sophia Chen, VP Digital; Carlos Diaz, Operations Lead; Maya Lin, Finance Director)
+Consultant: Alex Rivera (Solutions Architect)
+Date: 2026-11-18
+Previous Scope Version: v1.0
+
+Sophia Chen: Thanks for sending v1.0 of the Scope of Work. Our board reviewed it yesterday, and we have a few changes before we sign off.
+
+Alex Rivera: Happy to review. What changed?
+
+Sophia Chen: First, we are dropping the nightly California CSLB license verification API integration for Phase 1 because legal hasn't signed their data-sharing agreement yet. Instead, members will just upload a PDF of their license during signup for manual admin review.
+
+Carlos Diaz: On the other hand, we need to ADD two major capabilities. First, we want a custom Project Rebate Calculator widget embedded on every contractor profile that pulls live federal IRA tax credit rules and calculates homeowner savings in real time. Second, we want automated SMS lead alerts via Twilio whenever a homeowner submits an urgent project request, in addition to the standard email preview.
+
+Maya Lin: Also, we want to expand the HubSpot sync to include full Stripe invoice history and refund status pushed into HubSpot Deals, and we need SOC-2 aligned audit logging on all admin exports.
+
+Alex Rivera: Got it. Removing the CSLB API integration reduces custom backend effort, while adding the interactive IRA Rebate Calculator, Twilio SMS urgent lead dispatcher, extended Stripe-to-HubSpot invoice sync, and export audit logging adds new scope. Also, does your January 15 launch deadline remain fixed?
+
+Sophia Chen: Yes, January 15 is non-negotiable for the Spring Expo. Let us know what happens to the timeline, effort, and cost, and whether any of this pushes us over our $22,000 budget.

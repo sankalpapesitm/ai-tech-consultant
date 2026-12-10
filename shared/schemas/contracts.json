@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Tech Consultant Shared API Contracts",
+  "version": "1.0.0",
+  "knowledgeQueryRequest": {
+    "type": "object",
+    "required": ["query"],
+    "properties": {
+      "query": { "type": "string", "minLength": 2, "maxLength": 2000 },
+      "top_k": { "type": "integer", "minimum": 1, "maximum": 20, "default": 5 },
+      "category": { "type": ["string", "null"] },
+      "session_id": { "type": ["string", "null"] },
+      "include_images": { "type": "boolean", "default": true }
+    }
+  },
+  "knowledgeQueryResponse": {
+    "type": "object",
+    "required": ["answer", "citations", "confidence", "insufficient_evidence", "model_used", "simulated"],
+    "properties": {
+      "answer": { "type": "string" },
+      "citations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["article_id", "title", "url", "score", "snippet"],
+          "properties": {
+            "article_id": { "type": "string" },
+            "title": { "type": "string" },
+            "url": { "type": "string" },
+            "category": { "type": "string" },
+            "score": { "type": "number" },
+            "snippet": { "type": "string" }
+          }
+        }
+      },
+      "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+      "insufficient_evidence": { "type": "boolean" },
+      "review_task_id": { "type": ["string", "null"] },
+      "model_used": { "type": "string" },
+      "simulated": { "type": "boolean" },
+      "latency_ms": { "type": "number" }
+    }
+  },
+  "emailCategories": [
+    "Product questions",
+    "Technical support",
+    "Refund requests",
+    "Complaints",
+    "New project requests",
+    "Pricing inquiries",
+    "Follow-ups",
+    "Other"
+  ]
+}

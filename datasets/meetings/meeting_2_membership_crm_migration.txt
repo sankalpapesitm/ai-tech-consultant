@@ -1,0 +1,15 @@
+[SYNTHETIC TRANSCRIPT — MEETING 2: MEMBERSHIP & CRM MIGRATION]
+Project: NordicBoats Marine Services Marketplace Migration
+Client: NordicBoats Association (Peter Lindqvist, Director; Astrid Holm, IT Manager)
+Consultant: Alex Rivera (Solutions Architect)
+Date: 2026-11-14
+
+Peter Lindqvist: We currently run a fragmented WordPress directory across Sweden, Norway, and Denmark with 6,800 marine mechanics, marinas, and charter operators. We want to migrate everything onto Brilliant Directories.
+
+Astrid Holm: Key technical needs: First, multi-currency billing in EUR, SEK, and NOK through Stripe, with automated VAT number collection on checkout forms. Second, we need custom search sidebar filters for Boat Hull Material, Max Tonnage, and Emergency Tow Availability.
+
+Peter Lindqvist: We also want verified boat owners to leave structured 4-criteria reviews (Overall, Quality, Responsiveness, Value) with admin moderation enabled before reviews go live.
+
+Astrid Holm: For SEO, we need dynamic meta titles like "Marine Mechanics in Bergen" and automatic XML sitemaps submitted to Google Search Console, plus LocalBusiness JSON-LD schema markup. Finally, we need a custom REST API sync script that pulls daily berth availability from our external MarinaOS Postgres database every 15 minutes and updates member profile badges.
+
+Peter Lindqvist: Target launch is 10 weeks from kickoff. No rigid budget cap yet, but we want clear separation between built-in platform configuration and custom middleware engineering, with realistic min/max hour ranges.

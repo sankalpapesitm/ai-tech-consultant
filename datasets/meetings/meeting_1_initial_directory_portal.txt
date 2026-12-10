@@ -1,0 +1,23 @@
+[SYNTHETIC TRANSCRIPT — MEETING 1: INITIAL SCOPING]
+Project: GreenHomes Sustainable Contractor Directory Portal
+Client: GreenHomes Alliance (Sophia Chen, VP Digital; Carlos Diaz, Operations Lead)
+Consultant: Alex Rivera (Solutions Architect)
+Date: 2026-11-10
+
+Sophia Chen: Thanks for joining, Alex. We are launching a national directory of certified green building contractors on Brilliant Directories. We need to go live in 8 weeks, before our Spring Expo on January 15.
+
+Alex Rivera: Great. Let's walk through what you need out of the box versus custom work.
+
+Sophia Chen: First, we need three membership tiers: Free Listing, Certified Pro ($79/month), and Enterprise Partner ($249/month). Certified Pro members should rank above Free members in search results and publish up to 10 articles and 5 case studies per month. Enterprise Partners should also be able to manage up to 10 regional branch sub-accounts under one corporate bill.
+
+Carlos Diaz: We also have about 4,200 existing contractors in a legacy CSV export. We need them imported with geocoded map pins so homeowners can search by ZIP code and 25-mile or 50-mile radius, plus filter by certification type like LEED, EnergyStar, and Passive House.
+
+Sophia Chen: On the lead generation side, homeowners submit a "Get Matched" project inquiry. We want those leads auto-matched by trade category and radius, with contact details hidden until a Certified Pro member accepts or pays $25 for the lead.
+
+Alex Rivera: Any external integrations?
+
+Carlos Diaz: Yes—two things. First, whenever a contractor signs up or upgrades, we need a two-way sync with our HubSpot CRM so our sales team sees tier changes and lead activity. Second, we need a custom State License Verification integration that checks the California CSLB API nightly and adds a "Verified Active License" badge to qualifying profiles.
+
+Sophia Chen: One constraint: our compliance team requires Stripe for recurring billing and SSL on our custom domain contractors.greenhomes.example. Also, our budget ceiling for custom engineering is $22,000, and we must preserve SEO URLs from our old WordPress site via 301 redirects.
+
+Alex Rivera: Understood. A lot of your core directory, tiering, sub-accounts, CSV geocoding, and lead auto-matching sound configurable natively, while the two-way HubSpot sync, nightly CSLB license verification service, and WordPress redirect migration would be custom work. Let's put together a formal Scope of Work and estimate.

@@ -1,0 +1,140 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: atc-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-ai_tech_consultant}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./shared/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-ai_tech_consultant}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  knowledge-brain:
+    build:
+      context: ./services/knowledge-brain
+      dockerfile: Dockerfile
+    container_name: atc-knowledge-brain
+    environment:
+      AI_MODE: ${AI_MODE:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-sonnet-4-20250514}
+      CLAUDE_SECONDARY_MODEL: ${CLAUDE_SECONDARY_MODEL:-claude-3-5-haiku-20241022}
+      CLAUDE_VISION_MODEL: ${CLAUDE_VISION_MODEL:-claude-sonnet-4-20250514}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://postgres:postgres@postgres:5432/ai_tech_consultant}
+      JWT_SECRET: ${JWT_SECRET:-dev-jwt-secret-change-in-production-32chars}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-dev-internal-api-key-change-in-production}
+      DEMO_USER_EMAIL: ${DEMO_USER_EMAIL:-consultant@aitech.dev}
+      DEMO_USER_PASSWORD: ${DEMO_USER_PASSWORD:-DemoUser123!}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
+      CRAWL_SITEMAP_URL: ${CRAWL_SITEMAP_URL:-https://support.brilliantdirectories.com/support/sitemap.xml}
+      CRAWL_RATE_LIMIT_RPS: ${CRAWL_RATE_LIMIT_RPS:-1.0}
+      CRAWL_MAX_ARTICLES: ${CRAWL_MAX_ARTICLES:-50}
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  inbox-agent:
+    build:
+      context: ./services/inbox-agent
+      dockerfile: Dockerfile
+    container_name: atc-inbox-agent
+    environment:
+      PORT: 8002
+      AI_MODE: ${AI_MODE:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-sonnet-4-20250514}
+      CLAUDE_SECONDARY_MODEL: ${CLAUDE_SECONDARY_MODEL:-claude-3-5-haiku-20241022}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:postgres@postgres:5432/ai_tech_consultant}
+      KNOWLEDGE_BRAIN_URL: http://knowledge-brain:8001
+      JWT_SECRET: ${JWT_SECRET:-dev-jwt-secret-change-in-production-32chars}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-dev-internal-api-key-change-in-production}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-mock}
+      AUTOMATION_CONSECUTIVE_THRESHOLD: ${AUTOMATION_CONSECUTIVE_THRESHOLD:-20}
+      AUTOMATION_DRY_RUN: ${AUTOMATION_DRY_RUN:-true}
+    ports:
+      - "8002:8002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      knowledge-brain:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8002/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  meeting-agent:
+    build:
+      context: ./services/meeting-agent
+      dockerfile: Dockerfile
+    container_name: atc-meeting-agent
+    environment:
+      AI_MODE: ${AI_MODE:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-sonnet-4-20250514}
+      CLAUDE_SECONDARY_MODEL: ${CLAUDE_SECONDARY_MODEL:-claude-3-5-haiku-20241022}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://postgres:postgres@postgres:5432/ai_tech_consultant}
+      KNOWLEDGE_BRAIN_URL: http://knowledge-brain:8001
+      JWT_SECRET: ${JWT_SECRET:-dev-jwt-secret-change-in-production-32chars}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-dev-internal-api-key-change-in-production}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
+      HOURLY_RATE_ENGINEERING: ${HOURLY_RATE_ENGINEERING:-150}
+      HOURLY_RATE_ARCHITECTURE: ${HOURLY_RATE_ARCHITECTURE:-185}
+      HOURLY_RATE_QA: ${HOURLY_RATE_QA:-120}
+      HOURLY_RATE_PM: ${HOURLY_RATE_PM:-135}
+    ports:
+      - "8003:8003"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      knowledge-brain:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_KNOWLEDGE_API_URL: ${VITE_KNOWLEDGE_API_URL:-http://localhost:8001}
+        VITE_INBOX_API_URL: ${VITE_INBOX_API_URL:-http://localhost:8002}
+        VITE_MEETING_API_URL: ${VITE_MEETING_API_URL:-http://localhost:8003}
+    container_name: atc-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      knowledge-brain:
+        condition: service_healthy
+      inbox-agent:
+        condition: service_healthy
+      meeting-agent:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:80/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.12), transparent 45%),
+      radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.1), transparent 45%),
+      #060913;
+    min-height: 100vh;
+  }
+}
+
+.glass-panel {
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}

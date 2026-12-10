@@ -1,0 +1,27 @@
+{
+  "metadata": { "task": "Task 1: Knowledge Brain", "dataset_type": "synthetic_eval_cases" },
+  "cases": [
+    { "id": "KB-01", "type": "retrieval", "query": "How do I connect a custom domain and enable Auto-SSL?", "expected_title_substr": "Custom Domain", "expect_insufficient": false },
+    { "id": "KB-02", "type": "retrieval", "query": "Can I enable Cloudflare orange cloud during initial SSL verification?", "expected_title_substr": "Custom Domain", "expect_insufficient": false },
+    { "id": "KB-03", "type": "retrieval", "query": "Where do I set monthly post limits for membership plans?", "expected_title_substr": "Membership Plans", "expect_insufficient": false },
+    { "id": "KB-04", "type": "retrieval", "query": "How do paid tiers get higher Search Priority?", "expected_title_substr": "Membership Plans", "expect_insufficient": false },
+    { "id": "KB-05", "type": "retrieval", "query": "Which Stripe webhook events must be enabled?", "expected_title_substr": "Stripe and PayPal", "expect_insufficient": false },
+    { "id": "KB-06", "type": "retrieval", "query": "Does Brilliant Directories support Paystack and Authorize.net?", "expected_title_substr": "Stripe and PayPal", "expect_insufficient": false },
+    { "id": "KB-07", "type": "retrieval", "query": "How does lead auto-matching hide contact info until purchased?", "expected_title_substr": "Member Leads", "expect_insufficient": false },
+    { "id": "KB-08", "type": "retrieval", "query": "What are the required CSV columns for importing members?", "expected_title_substr": "Import Members", "expect_insufficient": false },
+    { "id": "KB-09", "type": "retrieval", "query": "How many rows should each CSV import batch have for large files?", "expected_title_substr": "Import Members", "expect_insufficient": false },
+    { "id": "KB-10", "type": "retrieval", "query": "Where do I add the Google Maps API key for map pin clustering?", "expected_title_substr": "Search Results", "expect_insufficient": false },
+    { "id": "KB-11", "type": "retrieval", "query": "What HTTP header is used for the REST API key and what is the rate limit?", "expected_title_substr": "REST API", "expect_insufficient": false },
+    { "id": "KB-12", "type": "retrieval", "query": "Which outgoing webhook events are supported in Developer Hub?", "expected_title_substr": "REST API", "expect_insufficient": false },
+    { "id": "KB-13", "type": "retrieval", "query": "How do dynamic SEO variables like %%profession%% and %%city%% work?", "expected_title_substr": "SEO Templates", "expect_insufficient": false },
+    { "id": "KB-14", "type": "retrieval", "query": "How do I moderate new member reviews before publication?", "expected_title_substr": "Member Reviews", "expect_insufficient": false },
+    { "id": "KB-15", "type": "retrieval", "query": "Should I edit default Form Manager forms directly or clone them?", "expected_title_substr": "Form Manager", "expect_insufficient": false },
+    { "id": "KB-16", "type": "retrieval", "query": "How do I configure SPF and DKIM or Postmark SMTP?", "expected_title_substr": "Email Templates", "expect_insufficient": false },
+    { "id": "KB-17", "type": "retrieval", "query": "Can parent franchise accounts manage child sub-accounts?", "expected_title_substr": "Multi-Member", "expect_insufficient": false },
+    { "id": "KB-18", "type": "image", "query": "In the Domain Manager screenshot, what button and toggle are visible?", "expected_title_substr": "Custom Domain", "expect_insufficient": false },
+    { "id": "KB-19", "type": "image", "query": "What tabs are shown in the Membership Plan Editor screenshot?", "expected_title_substr": "Membership Plans", "expect_insufficient": false },
+    { "id": "KB-20", "type": "unsupported", "query": "What is the secret quantum flux telemetry port for Mars orbiters?", "expected_title_substr": "", "expect_insufficient": true },
+    { "id": "KB-21", "type": "unsupported", "query": "Does Brilliant Directories ship a hardware ASIC miner firmware?", "expected_title_substr": "", "expect_insufficient": true },
+    { "id": "KB-22", "type": "lifecycle_delete", "query": "ephemeral deleted article test token zx991", "expected_title_substr": "", "expect_insufficient": true }
+  ]
+}

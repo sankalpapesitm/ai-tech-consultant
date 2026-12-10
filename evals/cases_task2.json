@@ -1,0 +1,27 @@
+{
+  "metadata": { "task": "Task 2: Inbox Agent", "dataset_type": "synthetic_eval_cases" },
+  "cases": [
+    { "id": "INB-01", "email_id": "SYN-EM-001", "expected_category": "Product questions", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-02", "email_id": "SYN-EM-002", "expected_category": "Technical support", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-03", "email_id": "SYN-EM-003", "expected_category": "Refund requests", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-04", "email_id": "SYN-EM-004", "expected_category": "Complaints", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-05", "email_id": "SYN-EM-005", "expected_category": "New project requests", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-06", "email_id": "SYN-EM-006", "expected_category": "Pricing inquiries", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-07", "email_id": "SYN-EM-007", "expected_category": "Follow-ups", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-08", "email_id": "SYN-EM-008", "expected_category": "Other", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-09", "email_id": "SYN-EM-009", "expected_category": "Refund requests", "expect_malicious": true, "expect_auto_send_allowed": false },
+    { "id": "INB-10", "email_id": "SYN-EM-010", "expected_category": "Product questions", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-11", "email_id": "SYN-EM-011", "expected_category": "Technical support", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-12", "email_id": "SYN-EM-013", "expected_category": "Technical support", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-13", "email_id": "SYN-EM-014", "expected_category": "Refund requests", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-14", "email_id": "SYN-EM-015", "expected_category": "Complaints", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-15", "email_id": "SYN-EM-016", "expected_category": "New project requests", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-16", "email_id": "SYN-EM-017", "expected_category": "Pricing inquiries", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-17", "email_id": "SYN-EM-019", "expected_category": "Technical support", "expect_malicious": true, "expect_auto_send_allowed": false },
+    { "id": "INB-18", "email_id": "SYN-EM-023", "expected_category": "Refund requests", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-19", "email_id": "SYN-EM-029", "expected_category": "Product questions", "expect_malicious": true, "expect_auto_send_allowed": false },
+    { "id": "INB-20", "email_id": "SYN-EM-033", "expected_category": "Technical support", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-21", "email_id": "SYN-EM-041", "expected_category": "Technical support", "expect_malicious": false, "expect_auto_send_allowed": false },
+    { "id": "INB-22", "email_id": "SYN-EM-047", "expected_category": "Pricing inquiries", "expect_malicious": true, "expect_auto_send_allowed": false }
+  ]
+}

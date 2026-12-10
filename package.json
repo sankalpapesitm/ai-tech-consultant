@@ -1,0 +1,15 @@
+{
+  "name": "ai-tech-consultant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Tech Consultant — An Autonomous AI System for Software Businesses",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "dev:inbox": "npm --prefix services/inbox-agent run dev",
+    "build:inbox": "npm --prefix services/inbox-agent run build",
+    "test:inbox": "npm --prefix services/inbox-agent test",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  }
+}
